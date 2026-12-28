@@ -9,7 +9,7 @@ export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
   const [isGuest, setIsGuest] = useState(() => localStorage.getItem(GUEST_STORAGE_KEY) === "1");
-  const [authEnabled, setAuthEnabledState] = useState(() => localStorage.getItem(AUTH_ENABLED_STORAGE_KEY) !== "false");
+  const [authEnabled, setAuthEnabledState] = useState(() => localStorage.getItem(AUTH_ENABLED_STORAGE_KEY) === "true");
   const configured = isSupabaseConfigured();
 
   const loadSessionAndProfile = useCallback(async (activeSession) => {

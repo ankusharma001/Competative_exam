@@ -112,15 +112,24 @@ export function ExamPage() {
             }
           />
         ) : (
-          <div className="grid grid-3">
+          <div className="list-stack">
             {subjects.map((subject, idx) => (
-              <Link key={subject.id} to={`/subject/${encodeURIComponent(subject.id)}`} className="card card-interactive">
-                <span className="badge badge-muted">Subject {idx + 1}</span>
-                <h2 className="card-title">{subject.name}</h2>
-                <p className="card-desc">Videos &middot; MCQs &middot; Notes / PDF</p>
-                <div className="card-footer-meta">
-                  <span>Open subject</span>
-                  <span aria-hidden="true">&rarr;</span>
+              <Link key={subject.id} to={`/subject/${encodeURIComponent(subject.id)}`} className="list-row">
+                <div className="list-row-main">
+                  <div className="list-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                    </svg>
+                  </div>
+                  <div className="list-row-body">
+                    <h2 className="list-row-title">{subject.name}</h2>
+                    <p className="list-row-desc">Subject {idx + 1} &middot; Videos &middot; MCQs &middot; Notes / PDF</p>
+                  </div>
+                </div>
+                <div className="list-row-actions">
+                  <span className="pill-cta">
+                    Open subject <span aria-hidden="true">&rarr;</span>
+                  </span>
                 </div>
               </Link>
             ))}

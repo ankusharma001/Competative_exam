@@ -136,17 +136,27 @@ export function ExamsPage() {
             }
           />
         ) : (
-          <div className="grid grid-3">
+          <div className="list-stack">
             {filteredExams.map((exam) => (
-              <Link key={exam.id} to={`/exam/${encodeURIComponent(exam.id)}`} className="card card-interactive">
-                <div className="inline-flex-row" style={{ justifyContent: "space-between" }}>
-                  <span className="badge">{exam.category}</span>
+              <Link key={exam.id} to={`/exam/${encodeURIComponent(exam.id)}`} className="list-row">
+                <div className="list-row-main">
+                  <div className="list-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                  </div>
+                  <div className="list-row-body">
+                    <h2 className="list-row-title">{exam.name}</h2>
+                    <p className="list-row-desc">
+                      {exam.category} &middot; {exam.description || "View subjects, videos, MCQ practice, and PDF notes."}
+                    </p>
+                  </div>
                 </div>
-                <h2 className="card-title">{exam.name}</h2>
-                <p className="card-desc">{exam.description || "View subjects, videos, MCQ practice, and PDF notes."}</p>
-                <div className="card-footer-meta">
-                  <span>View subjects</span>
-                  <span aria-hidden="true">&rarr;</span>
+                <div className="list-row-actions">
+                  <span className="pill-cta">
+                    View subjects <span aria-hidden="true">&rarr;</span>
+                  </span>
                 </div>
               </Link>
             ))}

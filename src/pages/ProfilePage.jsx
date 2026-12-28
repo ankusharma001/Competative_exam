@@ -204,18 +204,27 @@ export function ProfilePage() {
                 message="Click the Save button on any MCQ to bookmark it for revision."
               />
             ) : (
-              bookmarks.map((item) => {
-                const q = item.questions;
-                const options = Array.isArray(q.options) ? q.options : [];
-                return (
-                  <article key={item.question_id} className="card" style={{ marginBottom: "0.85rem" }}>
-                    <div className="inline-flex-row" style={{ justifyContent: "space-between", marginBottom: "0.5rem" }}>
-                      <span className="badge badge-muted">
-                        {q.subjects?.exams?.name || "Exam"} &middot; {q.subjects?.name || "Subject"}
-                      </span>
-                      <div className="inline-flex-row">
-                        <Link to={`/subject/${encodeURIComponent(q.subject_id)}?tab=mcqs`} className="btn btn-secondary btn-sm">
-                          Open Quiz
+              <div className="list-stack">
+                {bookmarks.map((item) => {
+                  const q = item.questions;
+                  return (
+                    <article key={item.question_id} className="list-row">
+                      <div className="list-row-main">
+                        <div className="list-row-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="currentColor" strokeWidth="2">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                          </svg>
+                        </div>
+                        <div className="list-row-body">
+                          <h3 className="list-row-title">{q.question}</h3>
+                          <p className="list-row-desc">
+                            {q.subjects?.exams?.name || "Exam"} &middot; {q.subjects?.name || "Subject"}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="list-row-actions">
+                        <Link to={`/subject/${encodeURIComponent(q.subject_id)}?tab=mcqs`} className="pill-cta">
+                          Open Quiz &rarr;
                         </Link>
                         <button
                           type="button"
@@ -226,18 +235,10 @@ export function ProfilePage() {
                           Remove
                         </button>
                       </div>
-                    </div>
-                    <p className="mcq-question-text" style={{ fontSize: "1rem", marginBottom: "0.5rem" }}>
-                      {q.question}
-                    </p>
-                    <ul style={{ margin: 0, paddingLeft: "1.25rem", color: "var(--text-muted)", fontSize: "0.9rem" }}>
-                      {options.map((opt, idx) => (
-                        <li key={idx}>{opt}</li>
-                      ))}
-                    </ul>
-                  </article>
-                );
-              })
+                    </article>
+                  );
+                })}
+              </div>
             )}
           </section>
         </>

@@ -77,17 +77,30 @@ export function VideosTab({ subjectId }) {
         </div>
       </div>
 
-      <div className="video-list" role="list" aria-label="Video playlist">
+      <div className="list-stack" role="list" aria-label="Video playlist">
         {videos.map((video, idx) => (
           <button
             key={video.id}
             type="button"
-            className={`video-item ${idx === activeIndex ? "active" : ""}`}
+            className={`list-row ${idx === activeIndex ? "active" : ""}`}
+            style={{ textAlign: "left", width: "100%", cursor: "pointer" }}
             aria-current={idx === activeIndex ? "true" : "false"}
             onClick={() => setActiveIndex(idx)}
           >
-            <span className="video-index">{idx + 1}</span>
-            <span>{video.title}</span>
+            <div className="list-row-main">
+              <div className="list-row-icon" aria-hidden="true">
+                <span style={{ fontWeight: 800, fontSize: "0.95rem" }}>{idx + 1}</span>
+              </div>
+              <div className="list-row-body">
+                <h3 className="list-row-title">{video.title}</h3>
+                <p className="list-row-desc">Lecture {idx + 1} of {videos.length}</p>
+              </div>
+            </div>
+            <div className="list-row-actions">
+              <span className={`pill-cta ${idx === activeIndex ? "pill-cta-accent" : ""}`}>
+                {idx === activeIndex ? "Playing" : "Watch"}
+              </span>
+            </div>
           </button>
         ))}
       </div>

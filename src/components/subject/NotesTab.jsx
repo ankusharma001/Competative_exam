@@ -95,19 +95,27 @@ export function NotesTab({ subjectId }) {
 
   return (
     <div>
-      <div className="notes-list">
+      <div className="list-stack">
         {notes.map((note, idx) => (
-          <div key={note.id} className="note-row">
-            <div>
-              <span className="badge badge-muted" style={{ marginBottom: "0.35rem" }}>
-                PDF {idx + 1}
-              </span>
-              <h2 className="card-title">{note.title}</h2>
+          <div key={note.id} className="list-row">
+            <div className="list-row-main">
+              <div className="list-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                  <path d="M14 2v6h6" />
+                  <path d="M8 13h8" />
+                  <path d="M8 17h5" />
+                </svg>
+              </div>
+              <div className="list-row-body">
+                <h2 className="list-row-title">{note.title}</h2>
+                <p className="list-row-desc">PDF Document {idx + 1}</p>
+              </div>
             </div>
-            <div className="note-actions">
+            <div className="list-row-actions">
               <button
                 type="button"
-                className="btn btn-primary btn-sm"
+                className="pill-cta"
                 disabled={busyId === note.id}
                 onClick={() => handleView(note)}
               >
